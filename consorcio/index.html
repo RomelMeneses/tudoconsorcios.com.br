@@ -395,7 +395,7 @@ footer a{color:var(--ink)}
     l.push('Crédito aproximado: '+(valor.value.trim()||'ainda não sei'));
     l.push('Prazo: '+f.prazo.value);
     var url='https://wa.me/5586994320794?text='+encodeURIComponent(l.join('\n'));
-    window.open(url,'_blank','noopener')||(location.href=url);
+    var w=window.open(url,'_blank');if(w){w.opener=null;}else{location.href=url;}
   });
 })();
 </script>
