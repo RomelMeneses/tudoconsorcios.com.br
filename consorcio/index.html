@@ -54,7 +54,9 @@ section{padding:96px 0;scroll-margin-top:68px}
 
 .hero{display:grid;grid-template-columns:.92fr 1.08fr;min-height:calc(100vh - 68px);max-height:860px}
 .hero .ph{position:relative;overflow:hidden;background:var(--deep)}
-.hero .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.hero .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;opacity:0;transition:opacity 1.6s ease}
+.hero .ph>img.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.hero .ph>img{transition:none}}
 .hero .cap{position:absolute;left:24px;bottom:24px;background:rgba(11,20,51,.85);color:#fff;padding:14px 18px;border-radius:14px;font-size:13px}
 .hero .cap b{display:block;font-size:16px}
 .hero .tx{padding:56px 7vw 56px 64px;display:flex;flex-direction:column;justify-content:center}
@@ -324,7 +326,9 @@ footer a{color:var(--ink)}
 <main id="inicio">
 
 <div class="hero">
-  <div class="ph"><img src="../midia/site/romel-pilotando-2.jpg" alt="Romel Meneses pilotando um jet ski" width="864" height="1536" fetchpriority="high">
+  <div class="ph"><img class="on" src="../midia/site/romel-pilotando-2.webp" alt="Romel Meneses pilotando um jet ski" width="864" height="1536" fetchpriority="high">
+    <img data-src="../midia/site/romel-lancha.webp" alt="Romel Meneses ao lado de uma lancha na praia" width="900" height="717" style="object-position:28% 60%">
+    <img data-src="../midia/site/romel-ponte.webp" alt="Romel Meneses num jet ski no rio, com a Ponte Estaiada de Teresina ao fundo" width="1080" height="1075" style="object-position:50% 60%">
     <div class="cap"><b>Romel Meneses</b>Especialista em consórcios</div>
   </div>
   <div class="tx">
@@ -376,7 +380,7 @@ footer a{color:var(--ink)}
 
 <section id="primeiro-jet" class="paper">
   <div class="wrap split rev">
-    <div class="media"><img src="../midia/site/romel-ponte.jpg" width="1080" height="1075" loading="lazy" decoding="async" alt="Romel Meneses num jet ski no rio, com a Ponte Estaiada de Teresina ao fundo" style="object-position:50% 60%"><span class="tag">CAMINHO 01</span></div>
+    <div class="media"><img src="../midia/site/romel-ponte.webp" width="1080" height="1075" loading="lazy" decoding="async" alt="Romel Meneses num jet ski no rio, com a Ponte Estaiada de Teresina ao fundo" style="object-position:50% 60%"><span class="tag">CAMINHO 01</span></div>
     <div>
       <p class="ey">Primeiro jet</p>
       <h2>Consórcio para <i>jet ski seminovo</i></h2>
@@ -521,6 +525,24 @@ footer a{color:var(--ink)}
 <a class="float" href="https://wa.me/5586994320794?text=Oi!%20Vim%20pelo%20site%20e%20quero%20simular%20um%20cons%C3%B3rcio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></a>
 
 <script>
+(function(){
+  /* Fotos do topo: a 1ª aparece na hora; as outras carregam depois da página e trocam a cada 6 s */
+  var imgs=[].slice.call(document.querySelectorAll('.hero .ph>img'));
+  if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function start(){
+    imgs[0].ok=true;
+    imgs.slice(1).forEach(function(im){im.onload=function(){im.ok=true;};im.src=im.dataset.src;});
+    var i=0;
+    setInterval(function(){
+      if(document.hidden)return;
+      for(var k=1;k<imgs.length;k++){
+        var j=(i+k)%imgs.length;
+        if(imgs[j].ok){imgs[j].classList.add('on');imgs[i].classList.remove('on');i=j;return;}
+      }
+    },6000);
+  }
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
 (function(){
   var f=document.getElementById('f'), box=document.getElementById('vender-box'), valor=document.getElementById('valor');
   function sync(){box.style.display=f.caminho.value==='troca'?'block':'none';document.getElementById('outro-box').style.display=f.caminho.value==='outro'?'block':'none';}
