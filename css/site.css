@@ -199,3 +199,6 @@ section.nh{padding:0}
 .chk{list-style:none;padding:0;margin:18px 0 24px}.chk li{padding:6px 0 6px 30px;position:relative}.chk li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
 @media(max-width:860px){.nb{grid-template-columns:1fr;gap:20px}.nb.inv .nbi{order:0}}
 @media(max-width:560px){.obt{padding:12px 12px 14px}.obf p{display:none}}
+.nbi img{aspect-ratio:1/1;object-position:50% 20%}
+.obf img{object-position:50% 20%}
+.nh .ph img{object-position:50% 20%}
