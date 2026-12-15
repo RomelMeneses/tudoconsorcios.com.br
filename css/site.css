@@ -202,3 +202,5 @@ section.nh{padding:0}
 .nbi img{aspect-ratio:1/1;object-position:50% 20%}
 .obf img{object-position:50% 20%}
 .nh .ph img{object-position:50% 20%}
+
+.nbi img[src*="energia-solar-loja"]{aspect-ratio:3/2;object-position:50% 50%}
